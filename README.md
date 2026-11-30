@@ -1,5 +1,5 @@
 ================================================================================
-STATE OF DECAY 2: ULTIMATE POTATO CONFIG (v1.1 Beta - v1.5)
+STATE OF DECAY 2: ULTIMATE POTATO CONFIG (v1.1.0 - v1.5)
 Author / Autor: TechPaulo (techpaulo200)
 Target / Alvo: Entry-Level PCs (Intel Core i3 / Celeron, 4GB RAM, Intel UHD 620)
 Repository / Repositorio: https://github.com/techpaulo200/StateOfDecay2-Ultimate-Potato-Config
@@ -11,8 +11,8 @@ presets (Engine.ini, GameUserSettings.ini, Scalability.ini) built to maximize
 stability and playability in State of Decay 2: Juggernaut Edition on ultra-low-end
 PCs and laptops with integrated graphics and 4GB of RAM.
 ​Current Testing Status:
-​v1.1 Beta (Tested - Approved Base): 640x480 @ 40 FPS, balanced cuts.
-Validated as the stable baseline so far.
+​v1.1.0 (Tested - Approved Release / Update from 0.2.0-alpha): 640x480 @ 40 FPS,
+balanced cuts. Validated as the stable baseline so far.
 ​v1.2 Beta (Testing Soon - Extreme Potato Test): 512x384 @ 35 FPS,
 aggressive foliage/grass culling and visual cuts.
 ​v1.3 (Testing Soon - VRAM Focus): Cuts shared video memory usage
@@ -75,8 +75,8 @@ foliage.DiscardDataOnLoad=1, foliage.MinimumScreenSize=100.0).
 ​Disabled decals, environment reflections, sky lighting, capsule shadows,
 subsurface scattering, and color grading.
 ​Refactored Engine.ini and Scalability.ini to remove duplicate parameters.
-​[v1.1 Beta - Balanced Foundation] (Tested - Approved Base)
-​Initial public release targeting Core i3, 4GB RAM, and Intel UHD 620.
+​[v1.1.0 - Stable Release (Update from 0.2.0-alpha)] (Tested - Approved Base)
+​First full release succeeding 0.2.0-alpha, targeting Core i3, 4GB RAM, and Intel UHD 620.
 ​Fixed 640x480 resolution (60% internal scale) and 40 FPS frame lock.
 ​Removed grass, foliage density, dynamic shadows, and post-processing.
 ​5. PERMISSIONS & LICENSE
@@ -99,8 +99,8 @@ it feels genuinely playable on limited PCs.
 jogabilidade e garantir estabilidade no State of Decay 2: Juggernaut Edition em
 PCs e notebooks ultra fracos com video integrado e 4GB de RAM.
 ​Status Atual dos Testes:
-​v1.1 Beta (Testada - Base Aprovada): 640x480 @ 40 FPS, cortes equilibrados.
-Validada como a base estavel ate o momento.
+​v1.1.0 (Testada - Versao Aprovada / Atualizacao da 0.2.0-alpha): 640x480 @ 40 FPS,
+cortes equilibrados. Validada como a base estavel ate o momento.
 ​v1.2 Beta (Em Breve - Teste Ultra Extremo): 512x384 @ 35 FPS, corte
 agressivo de folhagem/grama e reducoes visuais.
 ​v1.3 (Em Breve - Foco em VRAM): Reduz o consumo de memoria de video
@@ -164,8 +164,8 @@ foliage.DiscardDataOnLoad=1, foliage.MinimumScreenSize=100.0).
 ​Desativacao de decals, reflexos de ambiente, iluminacao de ceu, sombras de
 capsula, subsurface scattering e color grading.
 ​Reorganizacao do Engine.ini e Scalability.ini para eliminar parametros duplicados.
-​[v1.1 Beta - Base Equilibrada] (Testada - Base Aprovada)
-​Lancamento inicial focado em Core i3, 4GB de RAM e Intel UHD 620.
+​[v1.1.0 - Lancamento Estavel (Atualizacao da 0.2.0-alpha)] (Testada - Base Aprovada)
+​Primeira versao estavel sucedendo a 0.2.0-alpha, focada em Core i3, 4GB de RAM e Intel UHD 620.
 ​Resolucao fixa em 640x480 (escala interna de 60%) e trava em 40 FPS.
 ​Remocao de grama, densidade de vegetacao, sombras dinamicas e pos-processamento.
 ​5. PERMISSOES E LICENCA
