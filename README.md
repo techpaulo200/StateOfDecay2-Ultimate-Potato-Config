@@ -109,3 +109,9 @@ Use all three files from the same version; do not mix files from different versi
 ### Permission
 
 These files were created by TechPaulo (`techpaulo200`). Do not redistribute or republish copies on other sites without the author's permission.
+
+## Atualização final / Final update
+
+**Português:** As demais versões apresentaram bugs, que serão corrigidos até o final de dezembro de 2026. Depois disso, o desenvolvimento ficará pausado até janeiro ou fevereiro de 2027.
+
+**English:** The other versions had bugs that will be fixed by the end of December 2026. Development will then be paused until January or February 2027.
