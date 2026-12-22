@@ -4,7 +4,7 @@
 
 ## Português
 
-> **Estado do projeto:** desenvolvimento pausado temporariamente até janeiro ou fevereiro de 2027. Segundo o autor, a v1.5 apresentou os resultados mais sólidos nos testes, mas os arquivos dessa versão não estão disponíveis para publicação. Este repositório contém somente os arquivos da v1.1.0. Portanto, o que está disponível para download aqui não é a v1.5 testada.
+> **Estado do projeto:** os bugs encontrados nas demais versões serão corrigidos até o final de dezembro de 2026. Depois desse período, o desenvolvimento ficará pausado até janeiro ou fevereiro de 2027. Segundo o autor, a v1.5 apresentou os resultados mais sólidos nos testes, mas os arquivos dessa versão não estão disponíveis para publicação. Este repositório contém somente os arquivos da v1.1.0. Portanto, o que está disponível para download aqui não é a v1.5 testada.
 
 ### Sobre o projeto
 
@@ -50,7 +50,7 @@ Use os três arquivos da mesma versão em conjunto; não misture arquivos de ver
 
 - **Arquivos neste repositório:** v1.1.0.
 - **v1.5:** apontada pelo autor como a versão com os resultados mais sólidos nos testes, mas os arquivos não estão disponíveis para download neste repositório.
-- **Desenvolvimento:** pausado temporariamente até janeiro ou fevereiro de 2027.
+- **Correções:** bugs encontrados nas demais versões serão corrigidos até o final de dezembro de 2026; depois, o desenvolvimento ficará pausado até janeiro ou fevereiro de 2027.
 
 ### Permissão
 
@@ -58,7 +58,7 @@ Os arquivos são de autoria de TechPaulo (`techpaulo200`). Não redistribua nem 
 
 ## English
 
-> **Project status:** development is temporarily paused until January or February 2027. According to the author, v1.5 produced the most solid test results, but its files are not available for publication. This repository contains only the v1.1.0 files, so the version available here is not the tested v1.5.
+> **Project status:** bugs found in the other versions will be fixed by the end of December 2026. Development will then be paused until January or February 2027. According to the author, v1.5 produced the most solid test results, but its files are not available for publication. This repository contains only the v1.1.0 files, so the version available here is not the tested v1.5.
 
 ### About
 
@@ -104,7 +104,7 @@ Use all three files from the same version; do not mix files from different versi
 
 - **Files in this repository:** v1.1.0.
 - **v1.5:** identified by the author as the version with the most solid test results, but its files are not available to download from this repository.
-- **Development:** temporarily paused until January or February 2027.
+- **Bug fixes:** bugs found in the other versions will be fixed by the end of December 2026; development will then be paused until January or February 2027.
 
 ### Permission
 
