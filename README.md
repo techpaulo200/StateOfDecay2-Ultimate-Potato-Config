@@ -1,117 +1,137 @@
 # State of Decay 2: Ultimate Potato Config
 
-**Author / Autor:** TechPaulo (`techpaulo200`)
+**Author / Autor:** TechPaulo (`techpaulo200`)  
+**Version / Versão:** `v1.2.0`
+
+[![Validate INI Presets](https://github.com/techpaulo200/StateOfDecay2-Ultimate-Potato-Config/actions/workflows/validate.yml/badge.svg)](https://github.com/techpaulo200/StateOfDecay2-Ultimate-Potato-Config/actions/workflows/validate.yml)
+
+---
 
 ## Português
 
-> **Estado do projeto:** os bugs encontrados nas demais versões serão corrigidos até o final de dezembro de 2026. Depois desse período, o desenvolvimento ficará pausado até janeiro ou fevereiro de 2027. Segundo o autor, a v1.5 apresentou os resultados mais sólidos nos testes, mas os arquivos dessa versão não estão disponíveis para publicação. Este repositório contém somente os arquivos da v1.1.0. Portanto, o que está disponível para download aqui não é a v1.5 testada.
+> **Status do projeto:** esta atualização (`v1.2.0`) reestrutura o repositório e corrige os bugs técnicos encontrados na `v1.1.0` (seções erradas no `Engine.ini`, CVars inválidos, duplicações, travamento de VRAM em vídeo integrado e partículas invisíveis). Depois das correções de dezembro de 2026, o desenvolvimento ficará pausado até janeiro ou fevereiro de 2027.
 
-### Sobre o projeto
+### Sobre
 
-Este é um conjunto de arquivos de configuração (`.ini`) para *State of Decay 2: Juggernaut Edition* no PC. O objetivo é reduzir o custo gráfico e oferecer uma opção para computadores de entrada. Não é um executável nem um instalador: são configurações do jogo que você copia para a pasta de configurações do usuário.
+Conjunto de arquivos de configuração (`.ini`) para *State of Decay 2: Juggernaut Edition* no PC, focado em reduzir o peso gráfico em computadores de entrada (referência: Intel Core i3, 4 GB de RAM, Intel UHD 620). Não é executável nem altera arquivos de instalação do jogo — apenas a pasta de configuração do usuário.
 
-Os arquivos publicados foram preparados para um perfil de baixa qualidade, com resolução de **640×480**, escala de resolução de **60%** e limite de **40 FPS**. Sombras, folhagem, grama e efeitos de pós-processamento também são reduzidos ou desativados. Isso pode melhorar a fluidez em alguns sistemas, mas deixa a imagem consideravelmente menos detalhada e não garante uma taxa de quadros específica.
+### Estrutura do repositório
 
-O alvo indicado nos arquivos é hardware de entrada, como Intel Core i3, 4 GB de RAM e Intel UHD 620. Isso é uma referência do projeto, não uma garantia de compatibilidade ou desempenho para todos os PCs com essas especificações.
+```text
+StateOfDecay2-Ultimate-Potato-Config/
+├── presets/
+│   ├── ultra-potato/       # Extremo: 640×480 @ 60%, 40 FPS cap
+│   └── playable-low/       # Recomendado: 854×480 (16:9) @ 75%, 40 FPS cap
+├── scripts/
+│   ├── install.bat         # Instalador com backup automático (Windows)
+│   └── restore.bat         # Restaura o último backup (Windows)
+├── tools/
+│   └── validate_configs.py # Validador automático dos arquivos .ini
+├── CHANGELOG.md
+└── LICENSE
+```
 
-### Arquivos incluídos
+### Qual preset escolher?
 
-| Arquivo | Função |
-| --- | --- |
-| `Engine.ini` | Define variáveis de renderização, cortes visuais e limite de FPS. |
-| `GameUserSettings.ini` | Define resolução, escala de qualidade e outras opções do usuário. |
-| `Scalability.ini` | Define níveis baixos de qualidade gráfica para os grupos de escalabilidade do Unreal Engine. |
+| Preset | Resolução | Escala interna | Proporção | Folhagem | Partículas (`EmitterSpawnRateScale`) | Pool de texturas | Indicado para |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **`ultra-potato`** | `640×480` | `60%` (`384×288`) | 4:3 | Desativada | `0.1` (mínimo, mantém gás/fogo visíveis) | `256 MB` | Máximo alívio em PCs muito fracos |
+| **`playable-low`** | `854×480` | `75%` (`640×360`) | 16:9 | Reduzida (`0.25`) | `0.5` (boa visibilidade) | `384 MB` | Melhor leitura de texto e jogabilidade |
 
-Use os três arquivos da mesma versão em conjunto; não misture arquivos de versões diferentes.
+> Use sempre os **três arquivos do mesmo preset juntos**. Não misture arquivos de presets ou versões diferentes.
 
-### Instalação (Windows / PC)
+### Instalação (Windows)
+
+#### Opção 1 — Automática (recomendada)
+
+1. Feche *State of Decay 2* completamente.
+2. Baixe o repositório (ou o `.zip` em **Code → Download ZIP**) e extraia.
+3. Execute `scripts\install.bat`, escolha `1` (`ultra-potato`) ou `2` (`playable-low`).
+   - O script cria backup automático com data/hora em `%LOCALAPPDATA%\StateOfDecay2\Saved\Config\UltimatePotatoBackup\`.
+   - Ao final, você pode escolher marcar `Engine.ini` e `Scalability.ini` como **Somente leitura** para o jogo não apagar os ajustes. O `GameUserSettings.ini` continua gravável para salvar volume e gama.
+4. Para voltar ao normal depois, feche o jogo e execute `scripts\restore.bat`.
+
+#### Opção 2 — Manual
 
 1. Feche *State of Decay 2* completamente.
 2. Pressione `Win + R`, cole o caminho abaixo e pressione Enter:
    ```text
    %LOCALAPPDATA%\StateOfDecay2\Saved\Config\WindowsNoEditor\
    ```
-   Se a pasta não existir, abra e feche o jogo uma vez para que ele gere os arquivos de configuração. O caminho pode variar conforme a edição ou instalação do jogo; use a pasta que contém os arquivos de configuração gerados pelo seu jogo.
-3. Antes de substituir qualquer coisa, copie os arquivos atuais `Engine.ini`, `GameUserSettings.ini` e `Scalability.ini` para uma pasta de backup.
-4. Baixe os três arquivos `.ini` deste repositório e copie-os para a pasta de configuração, substituindo os arquivos correspondentes.
-5. Abra o jogo e confira se a resolução e o limite de FPS estão corretos. Alterar opções gráficas pelo menu do jogo pode fazer com que ele regrave parte das configurações.
+   Se a pasta não existir, abra e feche o jogo uma vez para gerá-la.
+3. Faça backup dos arquivos atuais `Engine.ini`, `GameUserSettings.ini` e `Scalability.ini`.
+4. Copie os 3 arquivos de `presets\ultra-potato\` **ou** `presets\playable-low\` para essa pasta, substituindo os existentes.
+5. *(Opcional)* Se o jogo apagar suas alterações ao abrir, clique com o botão direito em `Engine.ini` e `Scalability.ini` → **Propriedades** → marque **Somente leitura**. Não faça isso com `GameUserSettings.ini` se quiser salvar áudio e brilho pelo menu.
 
-**Não apague sua cópia de segurança.** Para voltar às configurações anteriores, feche o jogo e restaure os arquivos originais do backup. Se algo ficar incorreto, reverta antes de continuar a jogar.
+### O que foi corrigido na v1.2.0
 
-### O que esperar
+- **`[ConsoleVariables]` → `[SystemSettings]` e `[/Script/Engine.RendererSettings]`** no `Engine.ini`, garantindo que a Unreal Engine 4 realmente leia os ajustes.
+- Removidos `Paths=` fixos de `[Core.System]` para evitar quebra após atualizações do jogo.
+- Removidos/corrigidos CVars inválidos ou inúteis (`r.Foliage.MinimumScreenSize`, `r.Foliage.LODDistanceScale`, `grass.RadiusScale`, `r.AmbientOcclusion.Enable`, `r.PostProcessingQuality`, `r.Shaders.Optimize`, `r.ScreenPercentage` duplicado).
+- Adicionado `r.Streaming.LimitPoolSizeToVRAM=0` para evitar o bug de streaming limitado em iGPUs Intel (que reportam ~128 MB de VRAM dedicada).
+- Adicionadas as chaves principais `ResolutionSizeX`, `ResolutionSizeY` e `FullscreenMode` no `GameUserSettings.ini`, sem sobrescrever seu volume ou gama.
+- Mantida taxa mínima de partículas (`0.1` / `0.5`) para evitar gás de *bloater* e fogo invisíveis. (Se quiser desligar 100%, mude `r.EmitterSpawnRateScale=0.0` no `Scalability.ini`.)
+- `r.CreateShadersOnLoad=0` por padrão para economizar RAM e tempo de carregamento em PCs com 4 GB. (Se sentir engasgos ao virar a câmera e tiver RAM sobrando, teste mudar para `1`.)
 
-- A resolução de saída configurada é baixa (640×480), com escala interna de 60%; a imagem pode parecer pixelizada ou borrada.
-- Folhagem, grama, sombras, partículas e efeitos visuais podem desaparecer ou ficar muito reduzidos.
-- O limite configurado é 40 FPS; o jogo pode ficar abaixo disso dependendo do processador, da GPU, da memória, da temperatura e da área do mapa.
-- O resultado varia entre sistemas. Faça testes curtos e compare estabilidade e fluidez com as configurações originais.
-- Uma atualização do jogo ou alterações feitas no menu gráfico podem substituir configurações. Mantenha o backup para poder restaurá-las.
+### Solução de problemas
 
-### Versões e testes
+- **O jogo ignorou a resolução/FPS:** confirme que os 3 arquivos estão na pasta certa e que não houve mistura de presets.
+- **O jogo voltou as configurações ao padrão:** marque `Engine.ini` e `Scalability.ini` como **Somente leitura** (o `install.bat` faz isso se você responder `Y`).
+- **Texturas borradas ou sumindo:** aumente `r.Streaming.PoolSize` no `Scalability.ini` (ex.: de `256` para `384` ou `512`).
+- **Engasgos em tela de carregamento / uso alto de RAM:** mantenha `r.CreateShadersOnLoad=0` no `Engine.ini`.
 
-- **Arquivos neste repositório:** v1.1.0.
-- **v1.5:** apontada pelo autor como a versão com os resultados mais sólidos nos testes, mas os arquivos não estão disponíveis para download neste repositório.
-- **Correções:** bugs encontrados nas demais versões serão corrigidos até o final de dezembro de 2026; depois, o desenvolvimento ficará pausado até janeiro ou fevereiro de 2027.
+### Validação técnica (para contribuidores)
+
+```bash
+python3 tools/validate_configs.py
+```
+
+O script confere sintaxe INI, seções corretas, CVars inválidos, consistência de resolução/FPS e duplicações entre `Engine.ini` e `Scalability.ini`. Ele também roda automaticamente via GitHub Actions.
 
 ### Permissão
 
-Os arquivos são de autoria de TechPaulo (`techpaulo200`). Não redistribua nem publique cópias em outros sites sem autorização do autor.
+Consulte o arquivo [LICENSE](LICENSE). Uso pessoal permitido; não redistribua nem publique cópias em outros sites sem autorização do autor (`techpaulo200`).
+
+---
 
 ## English
 
-> **Project status:** bugs found in the other versions will be fixed by the end of December 2026. Development will then be paused until January or February 2027. According to the author, v1.5 produced the most solid test results, but its files are not available for publication. This repository contains only the v1.1.0 files, so the version available here is not the tested v1.5.
+> **Project status:** this update (`v1.2.0`) restructures the repository and fixes the technical bugs found in `v1.1.0` (wrong `Engine.ini` sections, invalid CVars, duplicates, iGPU VRAM pool starvation, and invisible particles). After the December 2026 fixes, development will pause until January or February 2027.
 
 ### About
 
-This repository contains `.ini` configuration files for *State of Decay 2: Juggernaut Edition* on PC. The goal is to reduce graphics workload and provide an option for entry-level computers. It is not an executable or installer: the files must be copied into the game's user configuration folder.
+Configuration files (`.ini`) for *State of Decay 2: Juggernaut Edition* on PC aimed at lowering graphics load on entry-level hardware (target reference: Intel Core i3, 4 GB RAM, Intel UHD 620). No executables or game-file patches — only user config files.
 
-The published files use a low-quality profile with **640×480** resolution, **60%** resolution scale, and a **40 FPS** cap. Shadows, foliage, grass, and post-processing effects are also reduced or disabled. This may improve smoothness on some systems, but it significantly reduces image quality and does not guarantee a specific frame rate.
+### Preset comparison
 
-The hardware target stated in the files is entry-level equipment such as an Intel Core i3, 4 GB RAM, and Intel UHD 620. This is a project reference, not a compatibility or performance guarantee for every PC with those specifications.
+| Preset | Resolution | Internal scale | Aspect | Foliage | Particles (`EmitterSpawnRateScale`) | Texture pool | Best for |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **`ultra-potato`** | `640×480` | `60%` (`384×288`) | 4:3 | Off | `0.1` (keeps gas/fire visible) | `256 MB` | Maximum reduction on very weak PCs |
+| **`playable-low`** | `854×480` | `75%` (`640×360`) | 16:9 | Low (`0.25`) | `0.5` (clear hazards) | `384 MB` | Better UI readability and gameplay |
 
-### Included files
+Always copy all **three `.ini` files from the same preset**. Do not mix presets or versions.
 
-| File | Purpose |
-| --- | --- |
-| `Engine.ini` | Sets rendering variables, visual reductions, and the FPS cap. |
-| `GameUserSettings.ini` | Sets resolution, quality scale, and other user options. |
-| `Scalability.ini` | Sets low graphics quality levels for Unreal Engine scalability groups. |
+### Installation (Windows)
 
-Use all three files from the same version; do not mix files from different versions.
+- **Automatic (recommended):** close the game, extract the repo, and run `scripts\install.bat`. It creates a timestamped backup in `%LOCALAPPDATA%\StateOfDecay2\Saved\Config\UltimatePotatoBackup\` and optionally marks `Engine.ini` and `Scalability.ini` as Read-Only (keeping `GameUserSettings.ini` writable). Run `scripts\restore.bat` to revert.
+- **Manual:** close the game, open `%LOCALAPPDATA%\StateOfDecay2\Saved\Config\WindowsNoEditor\` via `Win + R`, back up your existing files, and copy all 3 files from `presets\ultra-potato\` **or** `presets\playable-low\`.
 
-### Installation (Windows / PC)
+### Key fixes in v1.2.0
 
-1. Close *State of Decay 2* completely.
-2. Press `Win + R`, paste the path below, and press Enter:
-   ```text
-   %LOCALAPPDATA%\StateOfDecay2\Saved\Config\WindowsNoEditor\
-   ```
-   If the folder does not exist, launch and close the game once so it can generate its configuration files. The path may vary by game edition or installation; use the folder containing the configuration files generated by your game.
-3. Before replacing anything, back up the existing `Engine.ini`, `GameUserSettings.ini`, and `Scalability.ini` files.
-4. Download the three `.ini` files from this repository and copy them into the configuration folder, replacing the matching files.
-5. Launch the game and check the resolution and FPS cap. Changing graphics options in-game may cause it to rewrite some settings.
+See [CHANGELOG.md](CHANGELOG.md) for the full list. Main highlights:
+- Fixed `Engine.ini` sections (`[SystemSettings]` and `[/Script/Engine.RendererSettings]`) and removed hardcoded `[Core.System]` `Paths=`.
+- Removed/fixed invalid or no-op CVars (`r.Foliage.MinimumScreenSize`, `r.Foliage.LODDistanceScale`, `grass.RadiusScale`, `r.AmbientOcclusion.Enable`, `r.PostProcessingQuality`, `r.Shaders.Optimize`, duplicate `r.ScreenPercentage`).
+- Fixed Intel iGPU streaming clamp with `r.Streaming.LimitPoolSizeToVRAM=0`.
+- Added primary `ResolutionSizeX/Y` and `FullscreenMode` keys to `GameUserSettings.ini` without overriding user audio/gamma settings.
+- Kept non-zero particle spawn rates (`0.1` / `0.5`) so bloater gas and fire hazards remain visible.
+- Set `r.CreateShadersOnLoad=0` by default to reduce load time and RAM usage on 4 GB RAM systems.
 
-**Keep your backup.** To restore your previous settings, close the game and replace the files with your backups. If anything looks or behaves incorrectly, restore the originals before continuing to play.
+### Validation
 
-### What to expect
-
-- The configured output resolution is low (640×480), with 60% internal resolution scale; the image may look pixelated or blurry.
-- Foliage, grass, shadows, particles, and visual effects may be removed or substantially reduced.
-- The configured cap is 40 FPS; actual performance can be lower depending on CPU, GPU, memory, temperature, and the area being played.
-- Results vary by system. Run short tests and compare stability and smoothness against the original settings.
-- Game updates or changes made in the graphics menu may replace settings. Keep the backup so you can restore them.
-
-### Versions and testing
-
-- **Files in this repository:** v1.1.0.
-- **v1.5:** identified by the author as the version with the most solid test results, but its files are not available to download from this repository.
-- **Bug fixes:** bugs found in the other versions will be fixed by the end of December 2026; development will then be paused until January or February 2027.
+```bash
+python3 tools/validate_configs.py
+```
 
 ### Permission
 
-These files were created by TechPaulo (`techpaulo200`). Do not redistribute or republish copies on other sites without the author's permission.
-
-## Atualização final / Final update
-
-**Português:** As demais versões apresentaram bugs, que serão corrigidos até o final de dezembro de 2026. Depois disso, o desenvolvimento ficará pausado até janeiro ou fevereiro de 2027.
-
-**English:** The other versions had bugs that will be fixed by the end of December 2026. Development will then be paused until January or February 2027.
+See [LICENSE](LICENSE). Personal use allowed; do not redistribute or republish copies without permission from TechPaulo (`techpaulo200`).
